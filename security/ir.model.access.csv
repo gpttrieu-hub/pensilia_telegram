@@ -1,0 +1,9 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_telegram_recipient_admin,telegram.recipient.admin,model_telegram_recipient,base.group_system,1,1,1,1
+access_telegram_recipient_user,telegram.recipient.user,model_telegram_recipient,base.group_user,1,0,0,0
+access_telegram_rule_admin,telegram.rule.admin,model_telegram_notification_rule,base.group_system,1,1,1,1
+access_telegram_rule_user,telegram.rule.user,model_telegram_notification_rule,base.group_user,1,0,0,0
+access_telegram_log_admin,telegram.log.admin,model_telegram_send_log,base.group_system,1,1,1,1
+access_telegram_log_user,telegram.log.user,model_telegram_send_log,base.group_user,1,0,0,0
+access_telegram_bot_admin,telegram.bot.admin,model_telegram_bot,base.group_system,1,1,1,1
+access_telegram_bot_user,telegram.bot.user,model_telegram_bot,base.group_user,1,0,0,0

@@ -1,0 +1,51 @@
+.telegram_header {
+    background: linear-gradient(135deg, #0088cc 0%, #005580 100%);
+    color: white;
+    padding: 20px 24px;
+    border-radius: 8px 8px 0 0;
+    margin-bottom: 20px;
+}
+.telegram_header h2 {
+    color: white;
+    margin: 0;
+    font-size: 20px;
+    font-weight: 600;
+}
+.telegram_header p {
+    color: rgba(255,255,255,0.8);
+    margin: 4px 0 0 0;
+    font-size: 13px;
+}
+.telegram_badge_user {
+    background: #28a745;
+    color: white;
+    padding: 2px 10px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 500;
+}
+.telegram_badge_group {
+    background: #0088cc;
+    color: white;
+    padding: 2px 10px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 500;
+}
+.telegram_chat_id {
+    font-family: monospace;
+    background: #f4f4f4;
+    padding: 3px 8px;
+    border-radius: 4px;
+    font-size: 13px;
+    color: #333;
+}
+.telegram_tip {
+    background: linear-gradient(90deg, #e8f4fd, #f0f8ff);
+    border-left: 4px solid #0088cc;
+    border-radius: 0 6px 6px 0;
+    padding: 12px 16px;
+    margin-top: 16px;
+    font-size: 13px;
+    color: #444;
+}

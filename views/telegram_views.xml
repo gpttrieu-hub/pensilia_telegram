@@ -1,0 +1,252 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ================== RECIPIENT ================== -->
+    <record id="view_telegram_recipient_list" model="ir.ui.view">
+        <field name="name">telegram.recipient.list</field>
+        <field name="model">telegram.recipient</field>
+        <field name="arch" type="xml">
+            <tree decoration-info="type=='group'"
+                  decoration-success="type=='user'">
+                <field name="display_name" string="Tên hiển thị"/>
+                <field name="type" string="Loại"/>
+                <field name="user_id" string="User Odoo"/>
+                <field name="chat_id" string="Telegram Chat ID"/>
+                <field name="note" string="Ghi chú"/>
+                <field name="active" string="Hoạt động"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_telegram_recipient_form" model="ir.ui.view">
+        <field name="name">telegram.recipient.form</field>
+        <field name="model">telegram.recipient</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <div class="oe_title">
+                        <label for="display_name" string="Tên người / nhóm nhận"/>
+                        <h1>
+                            <field name="display_name"
+                                   placeholder="Ví dụ: Group CNTT, Nguyễn Văn A..."/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group string="Thông tin chính">
+                            <field name="type" widget="radio"
+                                   options="{'horizontal': true}"/>
+                            <field name="user_id"
+                                   attrs="{'invisible': [('type','=','group')],
+                                           'required': [('type','=','user')]}"
+                                   options="{'no_create': true}"/>
+                            <field name="chat_id"/>
+                        </group>
+                        <group string="Cài đặt">
+                            <field name="note"/>
+                            <field name="active"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- ================== BOT ================== -->
+    <record id="view_telegram_bot_list" model="ir.ui.view">
+        <field name="name">telegram.bot.list</field>
+        <field name="model">telegram.bot</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name" string="Tên bot"/>
+                <field name="active" string="Hoạt động"/>
+                <field name="note" string="Ghi chú"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_telegram_bot_form" model="ir.ui.view">
+        <field name="name">telegram.bot.form</field>
+        <field name="model">telegram.bot</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <div class="oe_title">
+                        <label for="name" string="Tên bot"/>
+                        <h1>
+                            <field name="name"
+                                   placeholder="Ví dụ: Bot CNTT, Bot Kinh Doanh..."/>
+                        </h1>
+                    </div>
+                    <group>
+                        <field name="bot_token"
+                               string="Bot Token"
+                               password="True"/>
+                        <field name="active"/>
+                        <field name="note"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_telegram_bot" model="ir.actions.act_window">
+        <field name="name">Quản lý Bot</field>
+        <field name="res_model">telegram.bot</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <!-- ================== RULE ================== -->
+    <record id="view_telegram_rule_list" model="ir.ui.view">
+        <field name="name">telegram.notification.rule.list</field>
+        <field name="model">telegram.notification.rule</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name" string="Tên rule"/>
+                <field name="event_code" string="Mã sự kiện"/>
+                <field name="model_id" string="Model"/>
+                <field name="bot_id" string="Bot"/>
+                <field name="send_to_approver" string="Người duyệt"/>
+                <field name="send_to_requester" string="Người tạo"/>
+                <field name="active" string="Hoạt động"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_telegram_rule_form" model="ir.ui.view">
+        <field name="name">telegram.notification.rule.form</field>
+        <field name="model">telegram.notification.rule</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_create_automation"
+                            type="object"
+                            string="🤖 Tạo Automation"
+                            class="btn-primary"
+                            attrs="{'invisible': [('automation_id','!=',False)]}"/>
+                    <button name="action_view_automation"
+                            type="object"
+                            string="⚙️ Xem Automation"
+                            class="btn-secondary"
+                            attrs="{'invisible': [('automation_id','=',False)]}"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <label for="name" string="Tên rule thông báo"/>
+                        <h1>
+                            <field name="name"
+                                   placeholder="Ví dụ: Thông báo phê duyệt mới"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group string="Cấu hình sự kiện">
+                            <field name="event_code"
+                                   placeholder="VD: APPROVAL_SUBMITTED"/>
+                            <field name="bot_id"
+                                   options="{'no_create': true}"/>
+                            <field name="model_id"
+                                   options="{'no_create': true}"/>
+                            <field name="automation_id" readonly="1"/>
+                            <field name="active"/>
+                        </group>
+                        <group string="Gửi tự động theo record">
+                            <field name="send_to_approver"/>
+                            <field name="send_to_requester"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Nội dung tin nhắn">
+                            <field name="message_template"
+                                   placeholder="VD:&#10;🔔 Phê duyệt mới cần xử lý&#10;&#10;📋 Tiêu đề: {ten}&#10;👤 Người tạo: {nguoi_tao}&#10;&#10;🔗 {link}"/>
+                            <div class="alert alert-info">
+                                💡 Biến có thể dùng:
+                                <b>{ten}</b> = Tiêu đề |
+                                <b>{nguoi_tao}</b> = Người tạo |
+                                <b>{link}</b> = Link Odoo
+                            </div>
+                        </page>
+                        <page string="Người/Nhóm nhận cố định">
+                            <field name="recipient_ids">
+                                <tree>
+                                    <field name="display_name"/>
+                                    <field name="type"/>
+                                    <field name="chat_id"/>
+                                </tree>
+                            </field>
+                        </page>
+                        <page string="Ghi chú">
+                            <field name="note"/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- ================== ACTIONS ================== -->
+    <record id="action_telegram_recipient" model="ir.actions.act_window">
+        <field name="name">Danh sách người nhận</field>
+        <field name="res_model">telegram.recipient</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <record id="action_telegram_rule" model="ir.actions.act_window">
+        <field name="name">Cấu hình thông báo</field>
+        <field name="res_model">telegram.notification.rule</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <!-- ================== MENU ================== -->
+    <menuitem id="menu_telegram_root"
+              name="Telegram Notify"
+              sequence="90"
+              groups="base.group_system"/>
+
+    <menuitem id="menu_telegram_bot"
+              name="Quản lý Bot"
+              parent="menu_telegram_root"
+              action="action_telegram_bot"
+              sequence="5"/>
+
+    <menuitem id="menu_telegram_rule"
+              name="Cấu hình thông báo"
+              parent="menu_telegram_root"
+              action="action_telegram_rule"
+              sequence="10"/>
+
+    <menuitem id="menu_telegram_recipient"
+              name="Danh sách người nhận"
+              parent="menu_telegram_root"
+              action="action_telegram_recipient"
+              sequence="20"/>
+
+    <!-- ================== LOG ================== -->
+    <record id="view_telegram_log_list" model="ir.ui.view">
+        <field name="name">telegram.send.log.list</field>
+        <field name="model">telegram.send.log</field>
+        <field name="arch" type="xml">
+            <tree decoration-danger="state=='failed'"
+                  decoration-success="state=='sent'">
+                <field name="create_date" string="Thời gian"/>
+                <field name="event_code" string="Sự kiện"/>
+                <field name="rule_id" string="Rule"/>
+                <field name="recipient_name" string="Người nhận"/>
+                <field name="chat_id" string="Chat ID"/>
+                <field name="state" string="Trạng thái"/>
+                <field name="error_message" string="Lỗi"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="action_telegram_log" model="ir.actions.act_window">
+        <field name="name">Lịch sử gửi Telegram</field>
+        <field name="res_model">telegram.send.log</field>
+        <field name="view_mode">tree</field>
+    </record>
+
+    <menuitem id="menu_telegram_log"
+              name="Lịch sử gửi"
+              parent="menu_telegram_root"
+              action="action_telegram_log"
+              sequence="30"/>
+
+</odoo>
